@@ -10,6 +10,8 @@ load_dotenv()
 TOKEN = os.getenv("BOT_TOKEN")
 dp = Dispatcher()
 
+IMAGE = "https://img.magnific.com/free-photo/cheerful-woman-t-shirt-showing-thumb-up-smiling-approve-like-girl-with-short-hair-natural-look-praise-good-work-standing-white-wall_176420-34361.jpg"
+
 
 @dp.message(CommandStart())
 async def cmd_start(message: Message):
@@ -24,6 +26,11 @@ async def get_text(message: Message):
         await message.reply("nima gap 😊")
     else:
         await message.reply("😉")
+
+@dp.message(F.photo)
+async def get_photo(message:Message):
+    await message.answer_photo(IMAGE , caption='goodd')
+
 
 
 async def main():
