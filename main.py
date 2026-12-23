@@ -1,9 +1,9 @@
 import asyncio
 import logging
 
-from aiogram import Bot, Dispatcher
 from config import BOT_TOKEN
-from handlers import start, media
+from aiogram import Bot, Dispatcher
+from handlers import start, media, menu
 
 
 async def main():
@@ -11,9 +11,10 @@ async def main():
     dp = Dispatcher()
     dp.include_routers(
         start.router,
-        media.router
-    )
+        menu.router,
+        media.router,
 
+    )
     await dp.start_polling(bot)
 
 

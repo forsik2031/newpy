@@ -46,3 +46,13 @@ async def get_text(message: Message):
         await message.reply("nima gap 😊")
     else:
         await message.reply("😉")
+
+
+@router.message(F.text.lower() == "salom")
+async def greeting(message: Message):
+    await message.answer("Va alaykum assalom!")
+
+
+@router.message(F.text.lower() == "about")
+async def new(message: Message):
+    await message.reply("My name is Farzona")
